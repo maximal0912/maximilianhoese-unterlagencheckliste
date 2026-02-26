@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unterlagencheckliste</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(160deg,#f0f4ff 0%,#f8fafc 100%); min-height: 100vh; color: #0f172a; }
+  .page { display: flex; justify-content: center; padding: 28px 16px; min-height: 100vh; align-items: flex-start; }
+  .container { width: 100%; max-width: 680px; }
+  .container-wide { width: 100%; max-width: 760px; }
+  .logo { font-size: 22px; font-weight: 900; color: #1e3a5f; letter-spacing: -0.02em; }
+  .subtitle { color: #64748b; font-size: 14px; margin-top: 5px; }
+  .card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media(max-width:520px){ .grid2 { grid-template-columns: 1fr; } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 10px; border: none; color: white; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; transition: opacity .15s; }
+  .btn:hover { opacity: .88; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-navy { background: #1e3a5f; }
+  .btn-green { background: #0d7a5f; }
+  .btn-slate { background: #475569; }
+  .btn-teal { background: #0e6b8a; }
+  .btn-gray { background: #94a3b8; }
+  .btn-red { background: #dc2626; }
+  .btn-amber { background: #f59e0b; }
+  .btn-full { width: 100%; }
+  input, textarea { width: 100%; padding: 10px 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 15px; outline: none; font-family: inherit; transition: border .2s; }
+  input:focus, textarea:focus { border-color: #1e3a5f; }
+  label.lbl { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .06em; }
+  .error { color: #ef4444; font-size: 13px; margin-top: 6px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: .05em; color: white; }
+  .badge-berater { background: #1e3a5f; }
+  .badge-kunde { background: #0d7a5f; }
+  .progress-bar { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px; transition: width .4s ease; }
+  .cat-header { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; background: #1e3a5f; cursor: pointer; user-select: none; }
+  .cat-header span { color: white; font-weight: 700; font-size: 14px; }
+  .cat-badge { background: rgba(255,255,255,.2); color: white; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+  .cat-badge.done { background: #0d7a5f; }
+  .item-row { padding: 12px 16px; border-top: 1px solid #f1f5f9; display: flex; gap: 11px; align-items: flex-start; }
+  .item-row:first-child { border-top: none; }
+  .checkbox { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; margin-top:1px; border: 2px solid #cbd5e1; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; font-size: 13px; color: white; font-weight: 700; }
+  .note-box { margin-top: 8px; padding: 8px 12px; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 0 8px 8px 0; font-size: 13px; color: #78350f; line-height: 1.6; white-space: pre-wrap; }
+  .note-label { font-size: 10px; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: .05em; margin-right: 6px; }
+  .add-item-btn { width: 100%; background: none; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 7px 14px; font-size: 12px; color: #94a3b8; cursor: pointer; font-family: inherit; }
+  .add-item-btn:hover { border-color: #94a3b8; color: #64748b; }
+  .hidden { display: none !important; }
+  .spin { animation: spin 1.5s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .code-display { font-size: 38px; font-weight: 900; letter-spacing: .25em; color: #1e3a5f; font-family: monospace; background: #f1f5f9; padding: 12px 28px; border-radius: 12px; display: inline-block; }
+  .link-box { background: #f1f5f9; border-radius: 10px; padding: 12px 14px; font-size: 12px; font-family: monospace; word-break: break-all; color: #1e3a5f; }
+  .info-box { background: #f0f7fa; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #0e6b8a; line-height: 1.6; }
+  .success-banner { text-align: center; padding: 26px 20px; background: linear-gradient(135deg,#0d7a5f,#059669); border-radius: 16px; color: white; margin-top: 12px; }
+  .tag-optional { display: none; } /* hidden as requested */
+  .back-btn { background: none; border: none; color: #64748b; font-size: 14px; cursor: pointer; padding: 0 0 14px; font-family: inherit; }
+  .merge-panel { margin-top: 14px; padding: 14px 16px; background: #f0f7fa; border-radius: 12px; border: 1px solid #c5e8f0; }
+  .drop-zone { border: 2px dashed #cbd5e1; border-radius: 10px; padding: 24px; text-align: center; cursor: pointer; background: #f8fafc; transition: all .2s; }
+  .drop-zone.has-file { border-color: #0d7a5f; background: #f0fdf4; }
+  .history-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #f1f5f9; flex-wrap: wrap; gap: 8px; }
+  .history-row:last-child { border-bottom: none; }
+  .pin-badge { font-family: monospace; font-size: 14px; font-weight: 800; color: #1e3a5f; letter-spacing: .12em; background: #f1f5f9; padding: 3px 10px; border-radius: 7px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ SCREENS -->
+<div class="page" id="app">
+
+  <!-- ── HOME ─────────────────────────────────────────────────────────────── -->
+  <div class="container" id="screen-home">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="logo">Unterlagencheckliste</div>
+      <div class="subtitle">Unterlagenverwaltung für Finanzierungen</div>
+    </div>
+
+    <div class="grid2">
+      <!-- Berater -->
+      <div class="card">
+        <div style="font-size:36px;margin-bottom:12px">👨‍💼</div>
+        <h2 style="font-size:18px;font-weight:800;color:#1e3a5f;margin-bottom:6px">Berater</h2>
+        <p style="font-size:13px;color:#64748b;line-height:1.5">Checklisten erstellen, verwalten und mit Kunden teilen</p>
+        <button class="btn btn-navy btn-full" style="margin-top:16px" onclick="showBeraterPin()">Berater-Bereich →</button>
+      </div>
+      <!-- Kunde -->
+      <div class="card">
+        <div style="font-size:36px;margin-bottom:12px">👤</div>
+        <h2 style="font-size:18px;font-weight:800;color:#0d7a5f;margin-bottom:6px">Kunde</h2>
+        <p style="font-size:13px;color:#64748b;line-height:1.5">Checkliste mit Code öffnen und Unterlagen abhaken</p>
+        <input id="kunde-code" placeholder="Code eingeben (z.B. AB12CD)" maxlength="6"
+          style="margin-top:14px;letter-spacing:.18em;text-align:center;font-size:16px"
+          oninput="this.value=this.value.toUpperCase()"
+          onkeydown="if(event.key==='Enter')kundeOpen()">
+        <button class="btn btn-green btn-full" style="margin-top:10px" onclick="kundeOpen()">Öffnen →</button>
+        <div id="kunde-error" class="error hidden"></div>
+      </div>
+    </div>
+
+    <!-- Berater PIN panel -->
+    <div id="berater-panel" class="hidden" style="margin-top:18px">
+      <!-- PIN entry -->
+      <div id="panel-pin" class="card">
+        <h3 style="font-size:15px;font-weight:800;color:#1e3a5f;margin-bottom:6px">🔑 Berater-PIN eingeben</h3>
+        <p style="font-size:13px;color:#64748b;line-height:1.5;margin-bottom:14px">
+          Wählen Sie eine persönliche PIN (mind. 3 Zeichen). Damit sehen Sie alle Ihre Checklisten – auf jedem Gerät, dauerhaft gespeichert. Beim ersten Mal einfach eine PIN wählen und merken.
+        </p>
+        <!-- API Key -->
+        <label class="lbl">Anthropic API-Key <span style="font-weight:400;font-size:10px;color:#94a3b8">(einmalig – wird nur lokal gespeichert)</span></label>
+        <input id="api-key-input" type="password" placeholder="sk-ant-..." style="margin-bottom:12px">
+        <label class="lbl">Ihre PIN</label>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <input id="pin-input" placeholder="z.B. MÜLLER oder FINANZ01" onkeydown="if(event.key==='Enter')pinSubmit()">
+          <button class="btn btn-navy" style="flex-shrink:0" onclick="pinSubmit()">Weiter →</button>
+        </div>
+        <div id="pin-error" class="error hidden"></div>
+      </div>
+      <!-- History -->
+      <div id="panel-history" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <div>
+            <h3 style="font-size:15px;font-weight:800;color:#1e3a5f">Meine Checklisten</h3>
+            <p style="font-size:12px;color:#94a3b8;margin-top:2px">PIN: <span class="pin-badge" id="display-pin"></span></p>
+          </div>
+          <button class="btn btn-navy" style="font-size:13px;padding:8px 18px" onclick="goCreate()">+ Neue Checkliste</button>
+        </div>
+        <div id="history-list"></div>
+        <button style="background:none;border:none;font-size:12px;color:#94a3b8;cursor:pointer;margin-top:12px;font-family:inherit" onclick="switchPin()">← Andere PIN verwenden</button>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:11px;color:#94a3b8;margin-top:18px">Zugriff ohne Anmeldung • Checkliste per Link direkt teilbar</p>
+  </div>
+
+  <!-- ── CREATE ────────────────────────────────────────────────────────────── -->
+  <div class="container hidden" id="screen-create">
+    <button class="back-btn" onclick="showScreen('home')">← Zurück</button>
+    <h1 style="font-size:22px;font-weight:800;margin-bottom:18px">Neue Checkliste</h1>
+    <div class="card">
+      <div style="margin-bottom:16px">
+        <label class="lbl">Kundenname *</label>
+        <input id="create-customer" placeholder="Max Mustermann">
+      </div>
+      <div style="margin-bottom:16px">
+        <label class="lbl">Objekt / Zusatzinfo (optional)</label>
+        <input id="create-object" placeholder="z.B. ETW, 85m², Neubau">
+      </div>
+      <div style="margin-bottom:22px">
+        <label class="lbl">Bankunterlagenanforderung (PDF) *</label>
+        <div class="drop-zone" id="drop-zone" onclick="document.getElementById('pdf-input').click()">
+          <div style="font-size:28px;margin-bottom:6px" id="drop-icon">📂</div>
+          <p id="drop-text" style="color:#94a3b8;margin:0">PDF auswählen oder ablegen</p>
+        </div>
+        <input type="file" id="pdf-input" accept=".pdf" style="display:none" onchange="pdfSelected(this)">
+      </div>
+      <div id="create-error" class="error hidden" style="margin-bottom:14px"></div>
+      <button class="btn btn-navy btn-full" style="font-size:15px" onclick="createChecklist()">🤖 KI-Checkliste generieren</button>
+    </div>
+  </div>
+
+  <!-- ── PROCESSING ─────────────────────────────────────────────────────────── -->
+  <div class="container hidden" id="screen-processing" style="text-align:center;padding-top:80px">
+    <div class="spin" style="font-size:52px;margin-bottom:18px">⚙️</div>
+    <h2 style="color:#1e3a5f;margin-bottom:8px">KI analysiert das Dokument…</h2>
+    <p style="color:#64748b">Einen Moment bitte.</p>
+  </div>
+
+  <!-- ── DONE ───────────────────────────────────────────────────────────────── -->
+  <div class="container hidden" id="screen-done">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:48px;margin-bottom:10px">✅</div>
+      <h2 style="color:#0d7a5f;margin-bottom:4px">Checkliste erstellt!</h2>
+      <p id="done-count" style="color:#64748b"></p>
+    </div>
+    <div class="card">
+      <div style="text-align:center;margin-bottom:18px">
+        <p style="font-size:13px;color:#64748b;margin-bottom:8px">Code für den Kunden:</p>
+        <div class="code-display" id="done-code"></div>
+      </div>
+      <div style="margin-bottom:16px">
+        <p style="font-size:12px;color:#475569;font-weight:700;margin-bottom:6px">🔗 Direktlink für den Kunden:</p>
+        <div class="link-box" id="done-link"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn btn-slate" style="font-size:12px;padding:7px 14px" onclick="copyLink()">📋 Link kopieren</button>
+          <button class="btn btn-slate" style="font-size:12px;padding:7px 14px" onclick="copyCode()">📋 Code kopieren</button>
+        </div>
+        <div id="copy-msg" class="hidden" style="color:#0d7a5f;font-size:12px;margin-top:6px;font-weight:600">✓ Kopiert!</div>
+      </div>
+      <div class="info-box" style="margin-bottom:16px">
+        💡 Schicken Sie den <strong>Direktlink</strong> per WhatsApp, E-Mail oder SMS an Ihren Kunden. Der Kunde klickt einfach drauf – kein Account, keine Anmeldung nötig.
+      </div>
+      <button class="btn btn-navy btn-full" style="font-size:15px" onclick="openGenerated()">Checkliste öffnen →</button>
+    </div>
+  </div>
+
+  <!-- ── CHECKLIST ──────────────────────────────────────────────────────────── -->
+  <div class="container-wide hidden" id="screen-checklist" style="padding-top:0">
+
+    <!-- Header -->
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+        <div style="flex:1;min-width:180px">
+          <h1 id="cl-title" style="font-size:17px;font-weight:800;margin-bottom:4px"></h1>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:#64748b">
+            <span id="cl-customer"></span>
+            <span id="cl-object" class="hidden"></span>
+            <span>Code: <strong id="cl-code" style="color:#1e3a5f;font-family:monospace;letter-spacing:.1em"></strong></span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span id="cl-badge"></span>
+          <div id="cl-role-btns" class="hidden">
+            <button class="btn btn-navy" style="padding:6px 13px;font-size:12px" onclick="setRole('berater')">👨‍💼 Berater</button>
+            <button class="btn btn-green" style="padding:6px 13px;font-size:12px;margin-left:6px" onclick="setRole('kunde')">👤 Kunde</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+          <span style="font-size:13px;color:#64748b">Fortschritt</span>
+          <span id="cl-progress-text" style="font-size:13px;font-weight:700;color:#1e3a5f"></span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="cl-progress-fill" style="background:#1e3a5f"></div></div>
+      </div>
+
+      <!-- Action buttons -->
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn btn-slate" style="padding:7px 14px;font-size:12px" onclick="copyCurrentLink()">🔗 Link kopieren</button>
+        <button id="btn-merge" class="btn btn-teal hidden" style="padding:7px 14px;font-size:12px" onclick="toggleMerge()">➕ Weitere Anforderungen hinzufügen</button>
+        <button class="btn btn-gray" style="padding:7px 14px;font-size:12px" onclick="showScreen('home')">← Startseite</button>
+      </div>
+      <div id="copy-link-msg" class="hidden" style="color:#0d7a5f;font-size:12px;margin-top:6px;font-weight:600">✓ Link kopiert!</div>
+
+      <!-- Merge panel -->
+      <div id="merge-panel" class="merge-panel hidden">
+        <p style="font-size:13px;font-weight:700;color:#0e6b8a;margin-bottom:6px">Weitere Anforderungen hinzufügen</p>
+        <p style="font-size:12px;color:#0e6b8a;opacity:.8;margin-bottom:10px">Die neuen Punkte werden in die bestehenden Kategorien einsortiert.</p>
+        <div class="drop-zone" id="merge-drop" onclick="document.getElementById('merge-pdf').click()">
+          <p id="merge-drop-text" style="color:#5aacce;margin:0">Bank-PDF auswählen</p>
+        </div>
+        <input type="file" id="merge-pdf" accept=".pdf" style="display:none" onchange="mergeFileSelected(this)">
+        <div id="merge-error" class="error hidden"></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button id="merge-btn" class="btn btn-teal" style="flex:1" onclick="doMerge()">Punkte hinzufügen</button>
+          <button class="btn btn-gray" style="padding:10px 14px" onclick="toggleMerge()">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="display:flex;gap:14px;margin-bottom:12px;font-size:12px;color:#94a3b8;flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:#1e3a5f;display:inline-block"></span> Berater</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:#0d7a5f;display:inline-block"></span> Kunde</span>
+      <span id="berater-hint" class="hidden">Als Berater: Punkte hinzufügen / löschen, Notizen hinterlassen.</span>
+    </div>
+
+    <!-- Categories -->
+    <div id="categories"></div>
+
+    <!-- Completion banner -->
+    <div id="completion-banner" class="success-banner hidden">
+      <div style="font-size:42px;margin-bottom:8px">🎉</div>
+      <h2 style="margin-bottom:6px;font-size:20px">Alle Unterlagen vollständig!</h2>
+      <p style="opacity:.85">Die Finanzierung kann bei der Bank eingereicht werden.</p>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════ STATE
+let STATE = {
+  apiKey: '',
+  beraterPin: '',
+  role: null,      // 'berater' | 'kunde'
+  checklist: null, // current checklist object
+  generatedCl: null,
+  mergePdfFile: null,
+  collapsedCats: {},
+  editingNote: null,
+  confirmDeleteId: null,
+};
+
+const BLOB_BASE = 'https://jsonblob.com/api/jsonBlob';
+
+// ═══════════════════════════════════════════════════════════════ UTILS
+function uid6() { return Math.random().toString(36).substring(2,8).toUpperCase(); }
+function uidItem() { return 'i' + Math.random().toString(36).substring(2,10); }
+
+function fmtDate(ts) {
+  if (!ts) return '';
+  return new Date(ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+// ═══════════════════════════════════════════════════════════════ STORAGE via JSONBlob
+async function blobCreate(data) {
+  const r = await fetch(BLOB_BASE, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  });
+  if (!r.ok) throw new Error('Speichern fehlgeschlagen: ' + r.status);
+  const loc = r.headers.get('Location') || '';
+  const id = loc.split('/').pop();
+  if (!id) throw new Error('Keine Blob-ID erhalten');
+  return id;
+}
+
+async function blobRead(id) {
+  const r = await fetch(BLOB_BASE + '/' + id);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('Laden fehlgeschlagen: ' + r.status);
+  return await r.json();
+}
+
+async function blobUpdate(id, data) {
+  const r = await fetch(BLOB_BASE + '/' + id, {
+    method: 'PUT',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  });
+  if (!r.ok) throw new Error('Update fehlgeschlagen: ' + r.status);
+}
+
+// History: stored as its own blob, ID saved in localStorage under PIN
+function histKey(pin) { return 'fincheck_hist_' + pin; }
+
+async function loadHistory(pin) {
+  const blobId = localStorage.getItem(histKey(pin));
+  if (!blobId) return { items: [], blobId: null };
+  try {
+    const data = await blobRead(blobId);
+    return { items: data ? (data.items || []) : [], blobId };
+  } catch { return { items: [], blobId }; }
+}
+
+async function saveHistory(pin, items, existingBlobId) {
+  const data = { items: items.slice(0, 100) };
+  if (existingBlobId) {
+    try { await blobUpdate(existingBlobId, data); return existingBlobId; } catch {}
+  }
+  const newId = await blobCreate(data);
+  localStorage.setItem(histKey(pin), newId);
+  return newId;
+}
+
+// ═══════════════════════════════════════════════════════════════ API KEY
+function getApiKey() {
+  if (STATE.apiKey) return STATE.apiKey;
+  const stored = localStorage.getItem('fincheck_apikey') || '';
+  STATE.apiKey = stored;
+  return stored;
+}
+
+function setApiKey(key) {
+  STATE.apiKey = key.trim();
+  localStorage.setItem('fincheck_apikey', STATE.apiKey);
+}
+
+// ═══════════════════════════════════════════════════════════════ SCREEN NAV
+function showScreen(name) {
+  document.querySelectorAll('[id^="screen-"]').forEach(el => el.classList.add('hidden'));
+  document.getElementById('screen-' + name).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════════════════ HOME
+function showBeraterPin() {
+  const panel = document.getElementById('berater-panel');
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden')) {
+    // pre-fill API key if stored
+    const stored = localStorage.getItem('fincheck_apikey') || '';
+    if (stored) document.getElementById('api-key-input').value = stored;
+  }
+}
+
+async function pinSubmit() {
+  const pinEl = document.getElementById('pin-input');
+  const apiEl = document.getElementById('api-key-input');
+  const errEl = document.getElementById('pin-error');
+  const pin = pinEl.value.trim().toUpperCase().replace(/\s/g,'');
+  const apiKey = apiEl.value.trim();
+
+  if (apiKey) setApiKey(apiKey);
+  if (!getApiKey()) { errEl.textContent = 'Bitte Ihren Anthropic API-Key eingeben.'; errEl.classList.remove('hidden'); return; }
+  if (pin.length < 3) { errEl.textContent = 'PIN muss mind. 3 Zeichen haben.'; errEl.classList.remove('hidden'); return; }
+
+  errEl.classList.add('hidden');
+  STATE.beraterPin = pin;
+  document.getElementById('display-pin').textContent = pin;
+
+  // Load history
+  document.getElementById('panel-pin').classList.add('hidden');
+  document.getElementById('panel-history').classList.remove('hidden');
+  renderHistory();
+}
+
+async function renderHistory() {
+  const list = document.getElementById('history-list');
+  list.innerHTML = '<p style="color:#64748b;font-size:13px">Lade…</p>';
+
+  const { items, blobId } = await loadHistory(STATE.beraterPin);
+  STATE._histBlobId = blobId;
+
+  if (items.length === 0) {
+    list.innerHTML = `
+      <div style="text-align:center;padding:20px 0;color:#94a3b8">
+        <div style="font-size:32px;margin-bottom:8px">📋</div>
+        <p style="font-size:13px">Noch keine Checklisten mit dieser PIN erstellt.</p>
+        <p style="font-size:12px;margin-top:4px">Klicken Sie auf „Neue Checkliste" um zu starten.</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(h => `
+    <div class="history-row">
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#0f172a">${esc(h.customer || '–')}</div>
+        <div style="font-size:12px;color:#64748b">
+          ${h.objectInfo ? `<span style="margin-right:10px">🏠 ${esc(h.objectInfo)}</span>` : ''}
+          <span>📅 ${new Date(h.createdAt).toLocaleDateString('de-DE')}</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="pin-badge">${h.id}</span>
+        <button class="btn btn-navy" style="font-size:12px;padding:6px 14px" onclick="openFromHistory('${h.id}')">Öffnen →</button>
+      </div>
+    </div>`).join('');
+}
+
+async function openFromHistory(id) {
+  const cl = await blobRead(id.length > 6 ? id : await getChecklistBlobId(id));
+  if (!cl) { alert('Checkliste nicht gefunden. Möglicherweise wurde sie gelöscht.'); return; }
+  // id here is the checklist code, blobId stored separately
+  const blobId = localStorage.getItem('fincheck_cl_' + id);
+  STATE.checklist = cl;
+  STATE._clBlobId = blobId;
+  STATE.role = 'berater';
+  renderChecklist();
+  showScreen('checklist');
+}
+
+function switchPin() {
+  STATE.beraterPin = '';
+  document.getElementById('panel-pin').classList.remove('hidden');
+  document.getElementById('panel-history').classList.add('hidden');
+  document.getElementById('pin-input').value = '';
+}
+
+function goCreate() {
+  showScreen('create');
+}
+
+function kundeOpen() {
+  const code = document.getElementById('kunde-code').value.trim().toUpperCase();
+  const err = document.getElementById('kunde-error');
+  if (code.length !== 6) { err.textContent = 'Bitte 6-stelligen Code eingeben.'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden');
+  STATE.role = 'kunde';
+  loadChecklistByCode(code);
+}
+
+// ═══════════════════════════════════════════════════════════════ CHECKLIST STORAGE
+// Map code → blobId in localStorage
+function getChecklistBlobId(code) {
+  return localStorage.getItem('fincheck_cl_' + code);
+}
+function setChecklistBlobId(code, blobId) {
+  localStorage.setItem('fincheck_cl_' + code, blobId);
+}
+
+async function saveChecklist(cl) {
+  const blobId = STATE._clBlobId;
+  if (blobId) {
+    await blobUpdate(blobId, cl);
+  } else {
+    const newId = await blobCreate(cl);
+    STATE._clBlobId = newId;
+    setChecklistBlobId(cl.id, newId);
+  }
+}
+
+async function loadChecklistByCode(code) {
+  const blobId = getChecklistBlobId(code);
+  if (!blobId) {
+    showError('Checkliste nicht gefunden. Bitte Code prüfen.');
+    return;
+  }
+  try {
+    const cl = await blobRead(blobId);
+    if (!cl) { showError('Checkliste nicht mehr verfügbar.'); return; }
+    STATE.checklist = cl;
+    STATE._clBlobId = blobId;
+    renderChecklist();
+    showScreen('checklist');
+  } catch(e) {
+    showError('Fehler beim Laden: ' + e.message);
+  }
+}
+
+function showError(msg) {
+  const err = document.getElementById('kunde-error');
+  err.textContent = msg;
+  err.classList.remove('hidden');
+}
+
+// ═══════════════════════════════════════════════════════════════ URL SHARING
+function getShareUrl(code) {
+  return window.location.href.split('?')[0].split('#')[0] + '?cl=' + code;
+}
+
+function checkUrlParam() {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('cl');
+  if (code && code.length === 6) {
+    STATE.role = 'kunde';
+    loadChecklistByCode(code.toUpperCase());
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════ PDF HANDLING
+let selectedPdf = null;
+
+function pdfSelected(input) {
+  const file = input.files[0];
+  if (!file) return;
+  selectedPdf = file;
+  document.getElementById('drop-zone').classList.add('has-file');
+  document.getElementById('drop-icon').textContent = '📄';
+  document.getElementById('drop-text').textContent = file.name;
+  document.getElementById('drop-text').style.color = '#0d7a5f';
+  document.getElementById('drop-text').style.fontWeight = '600';
+}
+
+async function pdfToBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = () => rej(new Error('Lesefehler'));
+    r.readAsDataURL(file);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════ CLAUDE API
+async function callClaude(base64Pdf, contextInfo) {
+  const apiKey = getApiKey();
+  if (!apiKey) throw new Error('Kein API-Key gesetzt. Bitte unter Berater-Bereich eintragen.');
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 4000,
+      system: `Du bist ein Experte für Baufinanzierung. Analysiere die Unterlagenanforderung einer Bank.
+Antworte NUR mit validem JSON ohne Erklärungen oder Markdown-Backticks.
+
+Ordne JEDEN Punkt genau einer dieser drei Kategorien zu:
+- "persoenlich": Persönliche Unterlagen – Ausweis, Einkommensnachweise, Steuerbescheide, Kontoauszüge, Schufa, Selbstauskunft, etc.
+- "objekt": Objektunterlagen – Grundbuch, Expose, Bauplan, Wohnflächenberechnung, Energieausweis, Fotos, Kaufvertrag, etc.
+- "weitere": Alle sonstigen Dokumente.
+
+Format:
+{
+  "persoenlich": [{ "title": "Dokumentname" }],
+  "objekt":      [{ "title": "Dokumentname" }],
+  "weitere":     [{ "title": "Dokumentname" }]
+}
+
+Kein Dokument in mehreren Listen. Keine Erklärungen.`,
+      messages: [{
+        role: 'user',
+        content: [
+          { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64Pdf } },
+          { type: 'text', text: `Erstelle Checkliste.${contextInfo ? ' Kontext: ' + contextInfo : ''}` }
+        ]
+      }]
+    })
+  });
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error((body.error && body.error.message) || 'API Fehler ' + res.status);
+  }
+  const data = await res.json();
+  const text = (data.content || []).find(b => b.type === 'text')?.text || '';
+  return JSON.parse(text.replace(/```json|```/g,'').trim());
+}
+
+function parsedToCategories(parsed) {
+  function toItems(arr) {
+    return (arr||[]).map(i => ({ id: uidItem(), title: i.title||'', checked: false, checkedBy: null, checkedAt: null, note: '' }));
+  }
+  return [
+    { id: 'cat_persoenlich', name: 'Persönliche Unterlagen',  items: toItems(parsed.persoenlich) },
+    { id: 'cat_objekt',      name: 'Objektunterlagen',         items: toItems(parsed.objekt) },
+    { id: 'cat_weitere',     name: 'Weitere Unterlagen',       items: toItems(parsed.weitere) },
+  ];
+}
+
+// ═══════════════════════════════════════════════════════════════ CREATE
+async function createChecklist() {
+  const customer = document.getElementById('create-customer').value.trim();
+  const objectInfo = document.getElementById('create-object').value.trim();
+  const errEl = document.getElementById('create-error');
+
+  if (!selectedPdf) { errEl.textContent = 'Bitte eine PDF-Datei auswählen.'; errEl.classList.remove('hidden'); return; }
+  if (!customer) { errEl.textContent = 'Bitte Kundennamen eingeben.'; errEl.classList.remove('hidden'); return; }
+  if (!getApiKey()) { errEl.textContent = 'Kein API-Key. Bitte zuerst im Berater-Bereich eingeben.'; errEl.classList.remove('hidden'); return; }
+  errEl.classList.add('hidden');
+
+  showScreen('processing');
+
+  try {
+    const base64 = await pdfToBase64(selectedPdf);
+    const parsed = await callClaude(base64, 'Kunde: ' + customer + (objectInfo ? ', Objekt: ' + objectInfo : ''));
+    const cl = {
+      id: uid6(),
+      title: 'Unterlagenanforderung',
+      customer,
+      objectInfo,
+      createdAt: Date.now(),
+      categories: parsedToCategories(parsed)
+    };
+
+    // Save checklist to JSONBlob
+    STATE._clBlobId = null;
+    STATE.checklist = cl;
+    await saveChecklist(cl);
+
+    // Save to history
+    if (STATE.beraterPin) {
+      try {
+        const { items, blobId } = await loadHistory(STATE.beraterPin);
+        items.unshift({ id: cl.id, customer: cl.customer, objectInfo: cl.objectInfo, createdAt: cl.createdAt });
+        await saveHistory(STATE.beraterPin, items, blobId);
+      } catch(e) { console.warn('History save failed:', e); }
+    }
+
+    STATE.generatedCl = cl;
+    STATE.role = 'berater';
+
+    // Show done screen
+    const total = cl.categories.reduce((s,c) => s + c.items.length, 0);
+    document.getElementById('done-code').textContent = cl.id;
+    document.getElementById('done-count').textContent = total + ' Punkte in 3 Kategorien sortiert';
+    const shareUrl = getShareUrl(cl.id);
+    document.getElementById('done-link').textContent = shareUrl;
+    showScreen('done');
+
+  } catch(e) {
+    document.getElementById('create-error').textContent = 'Fehler: ' + e.message;
+    document.getElementById('create-error').classList.remove('hidden');
+    showScreen('create');
+  }
+}
+
+function openGenerated() {
+  STATE.checklist = STATE.generatedCl;
+  STATE.role = 'berater';
+  renderChecklist();
+  showScreen('checklist');
+}
+
+// ═══════════════════════════════════════════════════════════════ COPY HELPERS
+function doCopy(text, msgId) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); } catch {}
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+  if (msgId) {
+    const el = document.getElementById(msgId);
+    el.classList.remove('hidden');
+    setTimeout(() => el.classList.add('hidden'), 2500);
+  }
+}
+
+function copyLink() {
+  const url = getShareUrl(STATE.generatedCl.id);
+  doCopy(url, 'copy-msg');
+}
+function copyCode() {
+  doCopy(STATE.generatedCl.id, 'copy-msg');
+}
+function copyCurrentLink() {
+  doCopy(getShareUrl(STATE.checklist.id), 'copy-link-msg');
+}
+
+// ═══════════════════════════════════════════════════════════════ CHECKLIST RENDER
+function setRole(r) {
+  STATE.role = r;
+  renderChecklist();
+}
+
+async function updateChecklist(cl) {
+  STATE.checklist = cl;
+  try { await saveChecklist(cl); } catch(e) { console.warn('Save error:', e); }
+  renderChecklist();
+}
+
+function renderChecklist() {
+  const cl = STATE.checklist;
+  const role = STATE.role;
+  const isBerater = role === 'berater';
+
+  // Header
+  document.getElementById('cl-title').textContent = cl.title;
+  document.getElementById('cl-customer').textContent = '👤 ' + cl.customer;
+  const objEl = document.getElementById('cl-object');
+  if (cl.objectInfo) { objEl.textContent = '🏠 ' + cl.objectInfo; objEl.classList.remove('hidden'); } else objEl.classList.add('hidden');
+  document.getElementById('cl-code').textContent = cl.id;
+
+  // Badge / role buttons
+  const badge = document.getElementById('cl-badge');
+  const roleBtns = document.getElementById('cl-role-btns');
+  if (role) {
+    badge.className = 'badge ' + (isBerater ? 'badge-berater' : 'badge-kunde');
+    badge.textContent = isBerater ? '👨‍💼 BERATER' : '👤 KUNDE';
+    roleBtns.classList.add('hidden');
+  } else {
+    badge.textContent = '';
+    roleBtns.classList.remove('hidden');
+  }
+
+  // Merge / berater hint
+  if (isBerater) {
+    document.getElementById('btn-merge').classList.remove('hidden');
+    document.getElementById('berater-hint').classList.remove('hidden');
+  } else {
+    document.getElementById('btn-merge').classList.add('hidden');
+    document.getElementById('berater-hint').classList.add('hidden');
+  }
+
+  // Progress
+  const all = cl.categories.flatMap(c => c.items);
+  const done = all.filter(i => i.checked).length;
+  const pct = all.length ? Math.round(done/all.length*100) : 0;
+  document.getElementById('cl-progress-text').textContent = done + '/' + all.length + ' (' + pct + '%)';
+  const fill = document.getElementById('cl-progress-fill');
+  fill.style.width = pct + '%';
+  fill.style.background = pct === 100 ? '#0d7a5f' : '#1e3a5f';
+
+  // Categories
+  const container = document.getElementById('categories');
+  container.innerHTML = cl.categories.map(cat => renderCat(cat, isBerater)).join('');
+
+  // Completion
+  const banner = document.getElementById('completion-banner');
+  if (all.length > 0 && done === all.length) banner.classList.remove('hidden'); else banner.classList.add('hidden');
+}
+
+function renderCat(cat, isBerater) {
+  const collapsed = STATE.collapsedCats[cat.id];
+  const done = cat.items.filter(i => i.checked).length;
+  const badgeCls = done === cat.items.length && cat.items.length > 0 ? 'cat-badge done' : 'cat-badge';
+
+  let itemsHtml = '';
+  if (!collapsed) {
+    itemsHtml = cat.items.map((item, idx) => renderItem(item, idx, isBerater)).join('');
+
+    if (isBerater) {
+      if (STATE._addingCat === cat.id) {
+        itemsHtml += `
+          <div style="padding:10px 16px;border-top:1px solid #f1f5f9;display:flex;gap:7px;align-items:center">
+            <input id="new-item-input-${cat.id}" placeholder="Bezeichnung des Dokuments…"
+              style="flex:1;padding:7px 12px;font-size:13px"
+              onkeydown="if(event.key==='Enter')addItem('${cat.id}');if(event.key==='Escape')cancelAdd()">
+            <button class="btn btn-navy" style="padding:7px 14px;font-size:13px" onclick="addItem('${cat.id}')">Hinzufügen</button>
+            <button class="btn btn-gray" style="padding:7px 11px;font-size:14px" onclick="cancelAdd()">✕</button>
+          </div>`;
+      } else {
+        itemsHtml += `
+          <div style="padding:10px 16px;${cat.items.length > 0 ? 'border-top:1px solid #f1f5f9' : ''}">
+            <button class="add-item-btn" onclick="startAdd('${cat.id}')">+ Punkt hinzufügen</button>
+          </div>`;
+      }
+    }
+  }
+
+  return `
+    <div style="margin-bottom:12px">
+      <div class="cat-header" style="border-radius:${collapsed ? '12px' : '12px 12px 0 0'}" onclick="toggleCat('${cat.id}')">
+        <span>${esc(cat.name)}</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="${badgeCls}">${done}/${cat.items.length}</span>
+          <span style="color:rgba(255,255,255,.6);font-size:13px">${collapsed ? '▼' : '▲'}</span>
+        </div>
+      </div>
+      ${!collapsed ? `<div style="background:white;border-radius:0 0 12px 12px;box-shadow:0 2px 12px rgba(0,0,0,.05)">${itemsHtml}</div>` : ''}
+    </div>`;
+}
+
+function renderItem(item, idx, isBerater) {
+  const cc = item.checkedBy === 'Berater' ? '#1e3a5f' : '#0d7a5f';
+  const cbStyle = `width:22px;height:22px;border-radius:6px;flex-shrink:0;margin-top:1px;border:2px solid ${item.checked ? cc : '#cbd5e1'};background:${item.checked ? cc : 'white'};cursor:${STATE.role ? 'pointer' : 'not-allowed'};display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:13px;color:white;font-weight:700;user-select:none`;
+  const hasNote = !!(item.note && item.note.trim());
+  const isEditNote = STATE.editingNote === item.id;
+  const isConfirm = STATE.confirmDeleteId === item.id;
+  const bg = item.checked ? (item.checkedBy === 'Berater' ? 'rgba(30,58,95,.03)' : 'rgba(13,122,95,.03)') : 'white';
+
+  let controlsHtml = '';
+  if (isBerater) {
+    if (isConfirm) {
+      controlsHtml = `
+        <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;background:#fef2f2;border-radius:8px;padding:3px 8px">
+          <span style="font-size:12px;color:#dc2626;font-weight:600">Löschen?</span>
+          <button class="btn btn-red" style="padding:3px 10px;font-size:12px" onclick="doDelete('${item.id}')">Ja</button>
+          <button style="background:#e2e8f0;border:none;border-radius:5px;padding:3px 10px;font-size:12px;cursor:pointer;font-weight:700;color:#475569" onclick="cancelDelete()">Nein</button>
+        </div>`;
+    } else {
+      controlsHtml = `
+        <div style="display:flex;gap:5px;flex-shrink:0">
+          <button style="background:${hasNote ? '#fef3c7' : '#f1f5f9'};border:none;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;color:${hasNote ? '#92400e' : '#64748b'};font-weight:600"
+            onclick="startNote('${item.id}','${esc2(item.note||'')}')">
+            ${hasNote ? '✏️ Notiz' : '+ Notiz'}
+          </button>
+          <button style="background:#fef2f2;border:none;border-radius:6px;padding:3px 9px;font-size:13px;cursor:pointer;color:#dc2626;font-weight:800;line-height:1"
+            onclick="confirmDelete('${item.id}')">🗑</button>
+        </div>`;
+    }
+  }
+
+  let noteHtml = '';
+  if (hasNote && !isEditNote) {
+    noteHtml = `<div class="note-box"><span class="note-label">Notiz:</span>${esc(item.note)}</div>`;
+  }
+  if (isEditNote && isBerater) {
+    noteHtml = `
+      <div style="margin-top:8px">
+        <textarea id="note-ta-${item.id}" style="min-height:68px;resize:vertical;border:2px solid #fbbf24;background:#fffbeb;padding:9px 12px;font-size:13px;border-radius:8px"
+          placeholder="Notiz für diesen Punkt…">${esc(item.note||'')}</textarea>
+        <div style="display:flex;gap:7px;margin-top:6px">
+          <button class="btn btn-amber" style="padding:6px 16px;font-size:12px" onclick="saveNote('${item.id}')">Speichern</button>
+          ${item.note && item.note.trim() ? `<button class="btn btn-red" style="padding:6px 13px;font-size:12px" onclick="deleteNote('${item.id}')">Notiz löschen</button>` : ''}
+          <button class="btn btn-gray" style="padding:6px 13px;font-size:12px" onclick="cancelNote()">Abbrechen</button>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div style="padding:12px 16px;${idx > 0 ? 'border-top:1px solid #f1f5f9' : ''};background:${bg}">
+      <div style="display:flex;align-items:flex-start;gap:11px">
+        <div style="${cbStyle}" onclick="toggleCheck('${item.id}')">
+          ${item.checked ? '✓' : ''}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <span style="font-size:14px;font-weight:600;color:${item.checked ? '#94a3b8' : '#0f172a'};text-decoration:${item.checked ? 'line-through' : 'none'}">${esc(item.title)}</span>
+            ${controlsHtml}
+          </div>
+          ${item.checked ? `<div style="font-size:11px;color:#94a3b8;margin-top:3px">✓ ${item.checkedBy === 'Berater' ? '👨‍💼' : '👤'} ${item.checkedBy} · ${fmtDate(item.checkedAt)}</div>` : ''}
+          ${noteHtml}
+        </div>
+      </div>
+    </div>`;
+}
+
+function esc(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function esc2(str) { // for attribute single-quote context
+  return String(str).replace(/'/g,"\\'").replace(/\n/g,'\\n');
+}
+
+// ═══════════════════════════════════════════════════════════════ INTERACTIONS
+function toggleCat(catId) {
+  STATE.collapsedCats[catId] = !STATE.collapsedCats[catId];
+  renderChecklist();
+}
+
+async function toggleCheck(itemId) {
+  if (!STATE.role) return;
+  const cl = STATE.checklist;
+  const roleName = STATE.role === 'berater' ? 'Berater' : 'Kunde';
+  const updated = {
+    ...cl,
+    categories: cl.categories.map(cat => ({
+      ...cat,
+      items: cat.items.map(item => item.id === itemId
+        ? { ...item, checked: !item.checked, checkedBy: !item.checked ? roleName : null, checkedAt: !item.checked ? Date.now() : null }
+        : item)
+    }))
+  };
+  await updateChecklist(updated);
+}
+
+function startNote(itemId, currentNote) {
+  STATE.editingNote = itemId;
+  renderChecklist();
+  setTimeout(() => {
+    const ta = document.getElementById('note-ta-' + itemId);
+    if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  }, 50);
+}
+
+async function saveNote(itemId) {
+  const ta = document.getElementById('note-ta-' + itemId);
+  const note = ta ? ta.value : '';
+  STATE.editingNote = null;
+  const cl = STATE.checklist;
+  await updateChecklist({
+    ...cl,
+    categories: cl.categories.map(cat => ({ ...cat, items: cat.items.map(i => i.id === itemId ? {...i, note} : i) }))
+  });
+}
+
+async function deleteNote(itemId) {
+  STATE.editingNote = null;
+  const cl = STATE.checklist;
+  await updateChecklist({
+    ...cl,
+    categories: cl.categories.map(cat => ({ ...cat, items: cat.items.map(i => i.id === itemId ? {...i, note:''} : i) }))
+  });
+}
+
+function cancelNote() { STATE.editingNote = null; renderChecklist(); }
+
+function confirmDelete(itemId) { STATE.confirmDeleteId = itemId; renderChecklist(); }
+function cancelDelete() { STATE.confirmDeleteId = null; renderChecklist(); }
+
+async function doDelete(itemId) {
+  STATE.confirmDeleteId = null;
+  const cl = STATE.checklist;
+  await updateChecklist({
+    ...cl,
+    categories: cl.categories.map(cat => ({ ...cat, items: cat.items.filter(i => i.id !== itemId) }))
+  });
+}
+
+// Add item
+function startAdd(catId) { STATE._addingCat = catId; renderChecklist(); setTimeout(() => document.getElementById('new-item-input-' + catId)?.focus(), 50); }
+function cancelAdd() { STATE._addingCat = null; renderChecklist(); }
+
+async function addItem(catId) {
+  const input = document.getElementById('new-item-input-' + catId);
+  const title = input?.value.trim();
+  if (!title) return;
+  STATE._addingCat = null;
+  const cl = STATE.checklist;
+  await updateChecklist({
+    ...cl,
+    categories: cl.categories.map(cat => cat.id === catId
+      ? { ...cat, items: [...cat.items, { id: uidItem(), title, checked: false, checkedBy: null, checkedAt: null, note: '' }] }
+      : cat)
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════ MERGE
+function toggleMerge() {
+  const panel = document.getElementById('merge-panel');
+  panel.classList.toggle('hidden');
+}
+
+let mergePdfFile = null;
+function mergeFileSelected(input) {
+  mergePdfFile = input.files[0] || null;
+  const dropText = document.getElementById('merge-drop-text');
+  const dropZone = document.getElementById('merge-drop');
+  if (mergePdfFile) {
+    dropText.textContent = mergePdfFile.name;
+    dropText.style.color = '#0e6b8a';
+    dropText.style.fontWeight = '600';
+    dropZone.style.borderColor = '#0e6b8a';
+    dropZone.style.background = '#dff0f7';
+  }
+}
+
+async function doMerge() {
+  if (!mergePdfFile) { document.getElementById('merge-error').textContent = 'Bitte PDF auswählen.'; document.getElementById('merge-error').classList.remove('hidden'); return; }
+  document.getElementById('merge-error').classList.add('hidden');
+  document.getElementById('merge-btn').textContent = '⚙️ Analysiere…';
+  document.getElementById('merge-btn').disabled = true;
+  try {
+    const base64 = await pdfToBase64(mergePdfFile);
+    const parsed = await callClaude(base64, 'Weitere Bankunterlagenanforderung');
+    function toItems(arr) { return (arr||[]).map(i => ({ id: uidItem(), title: i.title||'', checked: false, checkedBy: null, checkedAt: null, note: '' })); }
+    const newByKey = { cat_persoenlich: toItems(parsed.persoenlich), cat_objekt: toItems(parsed.objekt), cat_weitere: toItems(parsed.weitere) };
+    const cl = STATE.checklist;
+    await updateChecklist({
+      ...cl,
+      title: 'Unterlagenanforderung',
+      categories: cl.categories.map(cat => ({ ...cat, items: [...cat.items, ...(newByKey[cat.id]||[])] }))
+    });
+    document.getElementById('merge-panel').classList.add('hidden');
+    mergePdfFile = null;
+  } catch(e) {
+    document.getElementById('merge-error').textContent = 'Fehler: ' + e.message;
+    document.getElementById('merge-error').classList.remove('hidden');
+  }
+  document.getElementById('merge-btn').textContent = 'Punkte hinzufügen';
+  document.getElementById('merge-btn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════════════════════ INIT
+window.addEventListener('DOMContentLoaded', () => {
+  showScreen('home');
+  checkUrlParam();
+});
+</script>
+</body>
+</html>
